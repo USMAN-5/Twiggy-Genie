@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
 
-from app.routes import auth, profile, eval, restaurants
+from app.routes import auth, profile, eval, restaurants, cart
 from app.config import settings
 from app.database import connect_db, close_db, db
 
@@ -16,6 +16,12 @@ async def lifespan(app: FastAPI):
     try:
         db.users.create_index("id", unique=True)
         db.users.create_index("email", unique=True)
+
+        db.carts.create_index(
+            "user_id", unique=True
+        )
+
+        db.confirmations.create_index("user_id")
 
         yield
 
@@ -46,6 +52,7 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(eval.router)
 app.include_router(restaurants.router)
+app.include_router(cart.router)
 
 
 
