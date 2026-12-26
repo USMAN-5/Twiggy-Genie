@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
 
-from app.routes import auth, profile, eval
+from app.routes import auth, profile, eval, restaurants
 from app.config import settings
 from app.database import connect_db, close_db, db
 
@@ -45,6 +45,8 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(eval.router)
+app.include_router(restaurants.router)
+
 
 
 # Home endpoint
