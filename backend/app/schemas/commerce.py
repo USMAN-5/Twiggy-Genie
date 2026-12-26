@@ -44,3 +44,5 @@ class CartUpdateRequest(BaseModel):
 class PlaceOrderRequest(BaseModel):
     confirmation_id: str
     confirmed: bool = False
+    extra_confirmed: bool = False
+
