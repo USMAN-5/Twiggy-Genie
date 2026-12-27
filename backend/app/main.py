@@ -7,13 +7,17 @@ from pymongo.errors import PyMongoError
 from app.routes import auth, profile, eval, restaurants, cart, orders
 from app.config import settings
 from app.database import connect_db, close_db, db
+from app.mcp.server import mcp, mcp_app
+from app.mcp.auth import MCPAuthMiddleware
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     connect_db()
 
     try:
+
         db.users.create_index("id", unique=True)
         db.users.create_index("email", unique=True)
 
@@ -45,7 +49,8 @@ async def lifespan(app: FastAPI):
             ("created_at", -1)
         ])
 
-        yield
+        async with mcp.session_manager.run():
+            yield
 
     finally:
         close_db()
@@ -107,3 +112,8 @@ def health_check():
             status_code=503,
             detail="Database unavailable"
         )
+
+app.mount(
+    "/",
+    MCPAuthMiddleware(mcp_app)
+)
