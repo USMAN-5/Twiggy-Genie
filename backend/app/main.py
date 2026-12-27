@@ -9,6 +9,8 @@ from app.config import settings
 from app.database import connect_db, close_db, db
 from app.mcp.server import mcp, mcp_app
 from app.mcp.auth import MCPAuthMiddleware
+from app.routes import chat
+
 
 
 @asynccontextmanager
@@ -43,6 +45,21 @@ async def lifespan(app: FastAPI):
         db.orders.create_index(
             "confirmation_id", unique=True
         )
+
+        db.conversations.create_index(
+        [
+        ("user_id", 1),
+        ("conversation_id", 1)
+        ],
+        unique=True
+        )
+
+        db.conversations.create_index(
+        [
+        ("user_id", 1),
+        ("updated_at", -1)
+        ]
+       )
 
         db.orders.create_index([
             ("user_id", 1),
@@ -81,6 +98,7 @@ app.include_router(eval.router)
 app.include_router(restaurants.router)
 app.include_router(cart.router)
 app.include_router(orders.router)
+app.include_router(chat.router)
 
 
 # Home endpoint

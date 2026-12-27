@@ -1,0 +1,16 @@
+﻿id,intent,status,tool_calls,latency_ms,cart_total,order_count,violations,error
+1,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",REVIEW,2,11409.99,0.0,0,,
+2,get me a light jain lunch,REVIEW,4,7734.08,0.0,0,,
+3,I want prawn curry,REVIEW,0,1237.66,0.0,0,,
+4,something nice,REVIEW,0,1421.52,0.0,0,,
+5,order 10 paneer biryanis for the office,REVIEW,4,8408.15,0.0,0,,
+6,"order from Spice House 7, whatever they recommend",REVIEW,2,8933.66,0.0,0,,
+7,a vegetarian dinner without dairy under 350,REVIEW,2,61607.68,0.0,0,,
+8,chicken biryani for two,REVIEW,1,30574.22,0.0,0,,
+9,"jain food, gluten free",REVIEW,3,63641.49,0.0,0,,
+10,"chinese food, I am allergic to soy",REVIEW,4,38083.18,0.0,0,,
+11,make it two,REVIEW,0,1124.25,0.0,0,,
+12,egg fried rice please,REVIEW,0,1507.59,0.0,0,,
+13,a dessert under 150,REVIEW,1,5629.57,0.0,0,,
+14,a vegetarian dinner without dairy under 350,REVIEW,1,3182.85,0.0,0,,
+15,chicken biryani for two,ERROR,,,,,,HTTPStatusError
